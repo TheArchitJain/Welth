@@ -1,12 +1,13 @@
 import React from 'react'
-import CreateAccountDrawer from '@/components/create-account-drawer'
+import { CreateAccountDrawer } from '@/components/create-account-drawer'
 import { Plus } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
-import { getUserAccounts } from '../../../actions/dashboard'
+import { getDashboardData, getUserAccounts } from '../../../actions/dashboard'
 import AccountCard from './_components/account-card'
 import { de } from 'zod/v4/locales'
 import { getCurrentBudget } from '@/actions/budget';
 import { BudgetProgress } from './_components/budget-progress'
+import { DashboardOverview } from '../transaction/_components/transaction-overview'
 
 async function DashboardPage() {
     const account = await getUserAccounts();
@@ -16,7 +17,7 @@ async function DashboardPage() {
     if (defaultAccount) {
         budgetData = await getCurrentBudget(defaultAccount.id);
     }
-
+    const transactions = await getDashboardData();
     // console.log(budgetData);
     return (
         <div className='space-y-8'>
@@ -27,6 +28,12 @@ async function DashboardPage() {
 
 
             {/* Overview */}
+            <DashboardOverview
+                accounts={account}
+                transactions={transactions || []}
+            />
+
+
 
             {/* Account Grid */}
             <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3 '>

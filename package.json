@@ -7,10 +7,13 @@
     "email": "email",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@arcjet/next": "^1.4.0",
     "@clerk/nextjs": "^7.1.0",
+    "@google/generative-ai": "^0.24.1",
     "@hookform/resolvers": "^5.2.2",
     "@prisma/client": "^5.22.0",
     "@react-email/components": "^1.0.12",
