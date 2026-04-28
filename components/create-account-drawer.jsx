@@ -55,6 +55,14 @@ export function CreateAccountDrawer({ children }) {
     } = useFetch(createAccount);
 
     const onSubmit = async (data) => {
+        const res = await fetch("/api/protected", {
+            method: "POST",
+        });
+
+        if (!res.ok) {
+            toast.error("Request blocked (bot detected)");
+            return;
+        }
         await createAccountFn(data);
     };
 
